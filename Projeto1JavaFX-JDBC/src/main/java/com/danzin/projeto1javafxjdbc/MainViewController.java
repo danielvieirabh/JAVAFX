@@ -1,0 +1,62 @@
+package com.danzin.projeto1javafxjdbc;
+
+import com.danzin.projeto1javafxjdbc.util.Alerts;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class MainViewController implements Initializable {
+
+    @FXML
+    private MenuItem menuItemSeller; //seller = vendedor
+    @FXML
+    private MenuItem menuItemDepartment;
+    @FXML
+    private MenuItem menuItemAbout;
+
+    @FXML
+    public void onMenuItemSellerAction() {
+        System.out.println("onMenuItemSellerAction");
+    }
+    @FXML
+    public void onMenuItemDepartmentAction() {
+        loadView("DepartmentList.fxml");
+    }
+    @FXML
+    public void onMenuItemAboutAction() {
+        loadView("About.fxml");
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+
+    }
+
+    private synchronized void loadView(String absoluteName) { // synchronized = garante que nao vai ser interrompido durante o multi treading
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(absoluteName));
+            VBox newVbox = loader.load();
+            Scene mainScene = Main.getMainScene();
+            VBox mainVbox = (VBox) ((ScrollPane) mainScene.getRoot()).getContent(); //Vbox da janlea principal , tem que entrar em cada um para acessar Vbox
+
+            Node mainMenu = mainVbox.getChildren().get(0);
+            mainVbox.getChildren().clear();
+            mainVbox.getChildren().add(mainMenu);
+            mainVbox.getChildren().addAll(newVbox.getChildren());
+        }
+        catch (IOException e) {
+            Alerts.showAlert("IO Exception" ,"Error loading view", e.getMessage(), Alert.AlertType.ERROR);
+        }
+    }
+}

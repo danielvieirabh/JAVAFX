@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: #2b2b2b;" xmlns:fx="http://javafx.com/fxml" fx:controller="com.danzin.javainterface.HelloController">
+    <padding>
+        <Insets bottom="50.0" left="50.0" right="50.0" top="50.0"/>
+    </padding>
+
+    <!-- Título Principal -->
+    <Label text="✨ Bem-vindo Danzin!" textFill="#ffffff">
+        <font>
+            <Font name="System Bold" size="28.0" />
+        </font>
+    </Label>
+
+    <!-- Subtítulo -->
+    <Label text="Sua aplicação JavaFX está pronta." textFill="#b3b3b3">
+        <font>
+            <Font size="14.0" />
+        </font>
+    </Label>
+
+    <!-- Label Original (Onde o texto do botão aparece) -->
+    <Label fx:id="welcomeText" textFill="#00ffcc">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+        <padding>
+            <Insets top="10.0" bottom="10.0"/>
+        </padding>
+    </Label>
+
+    <!-- Botão Estilizado -->
+    <Button onAction="#onHelloButtonClick" text="Clique Aqui" style="-fx-background-color: #0078d7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 25 10 25; -fx-background-radius: 8; -fx-cursor: hand;" />
+
+</VBox>
